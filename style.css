@@ -2705,3 +2705,6 @@ a {
 .anim-off::after { animation-play-state: paused !important; }
 @keyframes feixe { 0%, 62% { translate: 0 0; } 88%, 100% { translate: 440.5% 0; } }
 @keyframes feixe-hover { from { translate: 0 0; } to { translate: 370% 0; } }
+
+/* v1.0.31: capas da esteira já vêm desfocadas no arquivo (img/esteira, gerar_capas_esteira.py); só a reserva do YouTube leva o desfoque por CSS */
+.channel-belt-item img.channel-belt-cru { filter: blur(2px); }

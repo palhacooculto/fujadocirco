@@ -12,12 +12,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="img/render-final.webp" />
-    <link rel="stylesheet" href="style.css?v=1.0.30" />
+    <link rel="stylesheet" href="style.css?v=1.0.31" />
 
     <!-- ===== Version Cleanup: limpa dados antigos do navegador ===== -->
     <script>
         (function() {
-            var SITE_VERSION = '1.0.30';
+            var SITE_VERSION = '1.0.31';
             if (localStorage.getItem('__site_version') !== SITE_VERSION) {
                 // Limpar localStorage (exceto a própria flag)
                 localStorage.clear();
@@ -714,7 +714,14 @@ src="https://www.facebook.com/tr?id=1626871931864884&ev=PageView&noscript=1"
                 [...ordem, ...ordem].forEach(i => {
                     const item = document.createElement('div');
                     item.className = 'channel-belt-item';
-                    item.innerHTML = '<img src="https://i.ytimg.com/vi/' + info[i].id + '/hqdefault.jpg" alt="" draggable="false" decoding="async">';
+                    // capa já desfocada no arquivo (img/esteira); sem ela, a do YouTube
+                    const img = new Image();
+                    img.alt = '';
+                    img.draggable = false;
+                    img.decoding = 'async';
+                    img.onerror = () => { img.onerror = null; img.classList.add('channel-belt-cru'); img.src = 'https://i.ytimg.com/vi/' + info[i].id + '/hqdefault.jpg'; };
+                    img.src = 'img/esteira/' + info[i].id + '.jpg';
+                    item.appendChild(img);
                     el.appendChild(item);
                 });
             }
