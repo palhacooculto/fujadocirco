@@ -2534,3 +2534,175 @@ a {
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
+
+/* v1.0.28: canais = esteira infinita de capas atrás + card em foco + controles "Voltar · N/8 · Próximo canal" */
+.channel-esteira {
+    display: block;
+    max-width: none;
+    padding: 44px 0;
+}
+.channel-belts {
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    pointer-events: none;
+}
+.channel-belt {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 180px;
+    overflow: hidden;
+    pointer-events: none;
+    contain: layout paint;
+}
+.channel-belt--1 { top: 16%; }
+.channel-belt--2 { bottom: 16%; }
+.channel-belt-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: channel-esteira 70s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+.channel-belts-off .channel-belt-track { animation-play-state: paused; }
+.channel-belt--2 .channel-belt-track {
+    animation-direction: reverse;
+    animation-duration: 80s;
+}
+@keyframes channel-esteira {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 10px)); }
+}
+.channel-belt-item {
+    position: relative;
+    flex: 0 0 320px;
+    width: 320px;
+    height: 180px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0a0a0a;
+}
+.channel-belt-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.36;
+    transform: scale(1.38);
+}
+.channel-belts-fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, #050505 0%, transparent 14%, transparent 86%, #050505 100%);
+}
+.channel-esteira .channel-track-container {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    max-width: 760px;
+    margin: 0 auto;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 120px #000, 0 0 160px 40px rgba(0, 0, 0, 0.85);
+}
+.channel-esteira .channel-track {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.25, 1);
+    will-change: transform;
+}
+.channel-esteira .channel-slide,
+.channel-esteira .channel-slide.active {
+    display: block;
+    min-width: 100%;
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+.channel-esteira .channel-video {
+    background-color: #050505;
+    background-size: cover;
+    background-position: center;
+}
+.channel-controls {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 6px;
+}
+.channel-seta {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    padding: 0;
+    line-height: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #0E2600;
+    background: linear-gradient(to top, #78F505 0%, #A8F804 50%, #DAF905 100%);
+    box-shadow: 0 0 24px rgba(150, 247, 5, 0.35);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.channel-seta:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 36px rgba(150, 247, 5, 0.6);
+}
+.channel-controls .channel-dots {
+    margin: 0 6px;
+}
+.channel-controls .channel-dot { cursor: pointer; }
+
+@media (max-width: 600px) {
+    .channel-esteira {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: stretch;
+        padding: 0;
+    }
+    .channel-belts {
+        display: contents;
+    }
+    .channel-belt {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        height: 96px;
+        margin: 0 -10px;
+    }
+    .channel-belt--1 { order: 0; }
+    .channel-esteira .channel-track-container { order: 1; max-width: none; width: 100%; }
+    .channel-belt--2 { order: 2; }
+    .channel-belts-fade { display: none; }
+    .channel-belt-track { gap: 10px; }
+    @keyframes channel-esteira {
+        from { transform: translateX(0); }
+        to { transform: translateX(calc(-50% - 5px)); }
+    }
+    .channel-belt-item { flex-basis: 170px; width: 170px; height: 96px; border-radius: 9px; }
+    .channel-controls { gap: 12px; margin-top: 18px; }
+    .channel-seta { width: 42px; height: 42px; flex-basis: 42px; }
+    .channel-controls .channel-dots { margin: 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .channel-belt-track { animation: none; }
+    .channel-esteira .channel-track { transition: none; }
+}
+
+/* v1.0.29: desempenho — animação fora da tela pausa (JS marca .anim-off); feixe dos botões anda por translate (sem layout a cada quadro) */
+.anim-off,
+.anim-off::before,
+.anim-off::after { animation-play-state: paused !important; }
+@keyframes feixe { 0%, 62% { translate: 0 0; } 88%, 100% { translate: 440.5% 0; } }
+@keyframes feixe-hover { from { translate: 0 0; } to { translate: 370% 0; } }
